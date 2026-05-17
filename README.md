@@ -21,10 +21,4 @@
 - `lib/widgets` — переиспользуемые виджеты;
 - `lib/theme` — тема приложения.
 
-## Запуск
 
-1. Установите Flutter SDK и Android toolchain.
-2. Откройте папку `kuda_skhodit_app`.
-3. Выполните `flutter pub get`.
-4. Если проект создается с нуля без platform-папок, выполните `flutter create .`.
-5. Запустите `flutter run`.
