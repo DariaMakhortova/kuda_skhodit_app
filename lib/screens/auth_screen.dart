@@ -103,230 +103,214 @@ class _AuthScreenState extends State<AuthScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final keyboardPadding = MediaQuery.of(context).viewInsets.bottom;
 
     return Scaffold(
-      body: DecoratedBox(
+      body: Container(
+        width: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
             colors: <Color>[
-              Color(0xFFFAEFE0),
-              Color(0xFFF7F4EE),
-              Color(0xFFF2F7F5),
+              Color(0xFF9B8EF0),
+              Color(0xFFB8A9F5),
+              Color(0xFFD4C4F8),
+              Color(0xFFE8E6F5),
+              Color(0xFFF0EEF8), 
             ],
           ),
         ),
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.96),
-                borderRadius: BorderRadius.circular(32),
-                boxShadow: const <BoxShadow>[
-                  BoxShadow(
-                    color: Color(0x140B6E69),
-                    blurRadius: 36,
-                    offset: Offset(0, 18),
+            padding: EdgeInsets.fromLTRB(16, 40, 16, 32 + keyboardPadding),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                // Круглая иконка
+                Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.25),
+                    shape: BoxShape.circle,
                   ),
-                ],
-              ),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(22, 24, 22, 24),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      // Верхняя карточка с заголовком
-                      Container(
-                        height: 190,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(28),
-                          gradient: const LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: <Color>[
-                              Color(0xFF0B6E69),
-                              Color(0xFF154B5E),
-                              Color(0xFFE07A2F),
-                            ],
-                          ),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(22),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: const <Widget>[
-                              CircleAvatar(
-                                radius: 26,
-                                backgroundColor: Color(0x2BFFFFFF),
-                                child: Icon(
-                                  Icons.explore_rounded,
-                                  color: Colors.white,
-                                  size: 28,
-                                ),
-                              ),
-                              Spacer(),
-                              Text(
-                                'Куда сходить?',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 32,
-                                  fontWeight: FontWeight.w800,
-                                  height: 1.05,
-                                ),
-                              ),
-                              SizedBox(height: 8),
-                              Text(
-                                'Учебное приложение для подбора мест с локальной регистрацией и фильтрами.',
-                                style: TextStyle(
-                                  color: Color(0xFFE8F4F0),
-                                  fontSize: 15,
-                                  height: 1.35,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 24),
+                  child: const Icon(
+                    Icons.location_on_rounded,
+                    color: Colors.white,
+                    size: 28,
+                  ),
+                ),
+                const SizedBox(height: 18),
 
-                      // Переключатель Вход / Регистрация
-                      Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF2EFE8),
-                          borderRadius: BorderRadius.circular(22),
-                        ),
-                        child: Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: _ModeButton(
-                                label: 'Вход',
-                                icon: Icons.login_rounded,
-                                isActive: _isLogin,
-                                onTap: () => _switchMode(true),
-                              ),
-                            ),
-                            Expanded(
-                              child: _ModeButton(
-                                label: 'Регистрация',
-                                icon: Icons.person_add_alt_rounded,
-                                isActive: !_isLogin,
-                                onTap: () => _switchMode(false),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 22),
+                // Заголовок
+                const Text(
+                  'Куда сходить?',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 32,
+                    fontWeight: FontWeight.w800,
+                    height: 1.1,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Вход и регистрация',
+                  style: TextStyle(
+                    color: Color(0xFFE8E6F5),
+                    fontSize: 16,
+                    height: 1.4,
+                  ),
+                ),
+                const SizedBox(height: 22),
 
-                      // Поле имени (только для регистрации)
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 220),
-                        child: _isLogin
-                            ? const SizedBox.shrink()
-                            : Padding(
-                                key: const ValueKey('name'),
-                                padding: const EdgeInsets.only(bottom: 14),
-                                child: TextFormField(
-                                  controller: _nameController,
-                                  textInputAction: TextInputAction.next,
-                                  validator: _validateName,
-                                  decoration: const InputDecoration(
-                                    labelText: 'Имя',
-                                    hintText: 'Например, Анна',
-                                    prefixIcon:
-                                        Icon(Icons.person_outline_rounded),
-                                  ),
-                                ),
-                              ),
-                      ),
-
-                      // Поле email
-                      TextFormField(
-                        controller: _emailController,
-                        keyboardType: TextInputType.emailAddress,
-                        textInputAction: TextInputAction.next,
-                        validator: _validateEmail,
-                        decoration: const InputDecoration(
-                          labelText: 'Почта',
-                          hintText: 'example@mail.ru',
-                          prefixIcon: Icon(Icons.email_outlined),
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-
-                      // Поле пароля
-                      TextFormField(
-                        controller: _passwordController,
-                        obscureText: !_showPassword,
-                        textInputAction: TextInputAction.done,
-                        validator: _validatePassword,
-                        onFieldSubmitted: (_) => _submit(),
-                        decoration: InputDecoration(
-                          labelText: 'Пароль',
-                          hintText: 'Не короче 6 символов',
-                          prefixIcon: const Icon(Icons.lock_outline_rounded),
-                          suffixIcon: IconButton(
-                            onPressed: () =>
-                                setState(() => _showPassword = !_showPassword),
-                            icon: Icon(
-                              _showPassword
-                                  ? Icons.visibility_off_outlined
-                                  : Icons.visibility_outlined,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 22),
-
-                      // Кнопка отправки
-                      FilledButton(
-                        onPressed: _isSubmitting ? null : _submit,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 4),
-                          child: Text(
-                            _isSubmitting
-                                ? 'Подождите...'
-                                : _isLogin
-                                    ? 'Войти'
-                                    : 'Создать аккаунт',
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-
-                      // Кнопка переключения режима
-                      TextButton(
-                        onPressed: () => _switchMode(!_isLogin),
-                        child: Text(
-                          _isLogin
-                              ? 'Нет аккаунта? Зарегистрироваться'
-                              : 'Уже есть аккаунт? Войти',
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-
-                      // Подпись
-                      Text(
-                        'Авторизация локальная: данные сохраняются только внутри приложения.',
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: const Color(0xFF6C7A7D),
-                          height: 1.4,
-                        ),
+                // Белая карточка с формой
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.98),
+                    borderRadius: BorderRadius.circular(32),
+                    boxShadow: const <BoxShadow>[
+                      BoxShadow(
+                        color: Color(0x1A7C6FE0),
+                        blurRadius: 36,
+                        offset: Offset(0, 18),
                       ),
                     ],
                   ),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          // Переключатель Вход / Регистрация
+                          Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFF2F0FA),
+                              borderRadius: BorderRadius.circular(22),
+                            ),
+                            child: Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: _ModeButton(
+                                    label: 'Вход',
+                                    icon: Icons.login_rounded,
+                                    isActive: _isLogin,
+                                    onTap: () => _switchMode(true),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: _ModeButton(
+                                    label: 'Регистрация',
+                                    icon: Icons.person_add_alt_rounded,
+                                    isActive: !_isLogin,
+                                    onTap: () => _switchMode(false),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+
+                          // Поле имени (только для регистрации)
+                          AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 220),
+                            child: _isLogin
+                                ? const SizedBox.shrink()
+                                : Padding(
+                                    key: const ValueKey('name'),
+                                    padding: const EdgeInsets.only(bottom: 14),
+                                    child: TextFormField(
+                                      controller: _nameController,
+                                      textInputAction: TextInputAction.next,
+                                      validator: _validateName,
+                                      decoration: const InputDecoration(
+                                        labelText: 'Имя',
+                                        hintText: 'Например, Анна',
+                                        prefixIcon:
+                                            Icon(Icons.person_outline_rounded),
+                                      ),
+                                    ),
+                                  ),
+                          ),
+
+                          // Поле email
+                          TextFormField(
+                            controller: _emailController,
+                            keyboardType: TextInputType.emailAddress,
+                            textInputAction: TextInputAction.next,
+                            validator: _validateEmail,
+                            decoration: const InputDecoration(
+                              labelText: 'Почта',
+                              hintText: 'example@mail.ru',
+                              prefixIcon: Icon(Icons.email_outlined),
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+
+                          // Поле пароля
+                          TextFormField(
+                            controller: _passwordController,
+                            obscureText: !_showPassword,
+                            textInputAction: TextInputAction.done,
+                            validator: _validatePassword,
+                            onFieldSubmitted: (_) => _submit(),
+                            decoration: InputDecoration(
+                              labelText: 'Пароль',
+                              hintText: 'Не короче 6 символов',
+                              prefixIcon:
+                                  const Icon(Icons.lock_outline_rounded),
+                              suffixIcon: IconButton(
+                                onPressed: () => setState(
+                                    () => _showPassword = !_showPassword),
+                                icon: Icon(
+                                  _showPassword
+                                      ? Icons.visibility_off_outlined
+                                      : Icons.visibility_outlined,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 18),
+
+                          // Кнопка отправки
+                          FilledButton(
+                            onPressed: _isSubmitting ? null : _submit,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 4),
+                              child: Text(
+                                _isSubmitting
+                                    ? 'Подождите...'
+                                    : _isLogin
+                                        ? 'Войти'
+                                        : 'Создать аккаунт',
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+
+                          // Кнопка переключения режима
+                          TextButton(
+                            onPressed: () => _switchMode(!_isLogin),
+                            child: Text(
+                              _isLogin
+                                  ? 'Нет аккаунта? Зарегистрироваться'
+                                  : 'Уже есть аккаунт? Войти',
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         ),
@@ -359,7 +343,7 @@ class _ModeButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(18),
-          color: isActive ? const Color(0xFF0B6E69) : Colors.transparent,
+          color: isActive ? const Color(0xFF7C6FE0) : Colors.transparent,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -367,7 +351,7 @@ class _ModeButton extends StatelessWidget {
             Icon(
               icon,
               size: 18,
-              color: isActive ? Colors.white : const Color(0xFF6F7B7E),
+              color: isActive ? Colors.white : const Color(0xFF6F6E8E),
             ),
             const SizedBox(width: 8),
             Flexible(
@@ -375,7 +359,7 @@ class _ModeButton extends StatelessWidget {
                 label,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: isActive ? Colors.white : const Color(0xFF6F7B7E),
+                  color: isActive ? Colors.white : const Color(0xFF6F6E8E),
                   fontWeight: FontWeight.w800,
                 ),
               ),

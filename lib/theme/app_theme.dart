@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
 ThemeData buildAppTheme() {
-  const primary = Color(0xFF0B6E69);
-  const secondary = Color(0xFFE07A2F);
+  // Светлые сине-фиолетовые цвета
+  const primary = Color(0xFF7C6FE0); // Светлый индиго
+  const secondary = Color(0xFFA89FE8); // Светлый фиолетовый
+  const canvas = Color(0xFFE8E6F5); // Очень светлый фиолетово-голубой фон
   const surface = Colors.white;
-  const outline = Color(0xFFE3DDD2);
-  const text = Color(0xFF1F2A2E);
+  const outline = Color(0xFFD8D4E8); // Светлая граница
+  const text = Color(0xFF2E2A4E); // Темно-фиолетовый текст
 
   final scheme = ColorScheme.fromSeed(
     seedColor: primary,
@@ -19,10 +21,10 @@ ThemeData buildAppTheme() {
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    scaffoldBackgroundColor: Colors.white,
+    scaffoldBackgroundColor: canvas,
     splashFactory: InkRipple.splashFactory,
     appBarTheme: const AppBarTheme(
-      backgroundColor: Color.fromARGB(255, 255, 255, 255),
+      backgroundColor: canvas,
       foregroundColor: text,
       elevation: 0,
       surfaceTintColor: Colors.transparent,
@@ -83,7 +85,7 @@ ThemeData buildAppTheme() {
         borderSide: const BorderSide(color: Colors.redAccent, width: 1.4),
       ),
       labelStyle: const TextStyle(
-        color: Color(0xFF69777B),
+        color: Color(0xFF6B6A8E),
         fontWeight: FontWeight.w600,
       ),
     ),
