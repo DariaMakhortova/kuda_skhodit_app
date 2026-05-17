@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 ThemeData buildAppTheme() {
   const primary = Color(0xFF0B6E69);
   const secondary = Color(0xFFE07A2F);
-  const canvas = Color(0xFFF8F4EC);
   const surface = Colors.white;
   const outline = Color(0xFFE3DDD2);
   const text = Color(0xFF1F2A2E);
