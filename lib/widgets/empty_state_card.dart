@@ -22,12 +22,12 @@ class EmptyStateCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      constraints: const BoxConstraints(maxWidth: 440),
+      constraints: const BoxConstraints(),
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: const Color(0xFFE3DDD2)),
+        border: Border.all(color: const Color.fromARGB(255, 255, 255, 255)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

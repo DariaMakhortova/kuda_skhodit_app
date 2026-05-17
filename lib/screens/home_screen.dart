@@ -206,7 +206,7 @@ class HomeScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: const Color(0xFFE3DDD2)),
+                border: Border.all(color: const Color.fromARGB(255, 248, 239, 239)),
               ),
               child: Row(
                 children: <Widget>[

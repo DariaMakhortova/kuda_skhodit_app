@@ -20,10 +20,10 @@ ThemeData buildAppTheme() {
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    scaffoldBackgroundColor: canvas,
+    scaffoldBackgroundColor: Colors.white,
     splashFactory: InkRipple.splashFactory,
     appBarTheme: const AppBarTheme(
-      backgroundColor: canvas,
+      backgroundColor: Color.fromARGB(255, 255, 255, 255),
       foregroundColor: text,
       elevation: 0,
       surfaceTintColor: Colors.transparent,
