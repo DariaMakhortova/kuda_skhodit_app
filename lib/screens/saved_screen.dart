@@ -53,7 +53,7 @@ class SavedScreen extends StatelessWidget {
                           : Icons.bookmark_rounded,
                       size: 20,
                       color: savedPlaces.isEmpty
-                          ? const Color(0xFF647276)
+                          ? const Color(0xFF7C6FE0)
                           : Theme.of(context).colorScheme.secondary,
                     ),
                     const SizedBox(width: 8),

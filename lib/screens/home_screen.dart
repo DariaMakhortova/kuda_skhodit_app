@@ -33,9 +33,9 @@ class HomeScreen extends StatelessWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: <Color>[
-                    Color(0xFF0B6E69),
-                    Color(0xFF155D63),
-                    Color(0xFFE07A2F),
+                    Color(0xFF7C6FE0),
+                    Color(0xFF8B7DE0), 
+                    Color(0xFFA89FE8),
                   ],
                 ),
                 boxShadow: const <BoxShadow>[
@@ -219,7 +219,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                     child: const Icon(
                       Icons.bookmark_added_rounded,
-                      color: Color(0xFF0B6E69),
+                      color:   Color(0xFF7C6FE0),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -331,7 +331,7 @@ class _HomeHeader extends StatelessWidget {
               _HeaderActionButton(
                 label: 'Выйти',
                 backgroundColor: const Color(0xFFEFF5F4),
-                foregroundColor: const Color(0xFF0B6E69),
+                foregroundColor: const Color(0xFF7C6FE0),
                 onPressed: () {
                   controller.logout();
                 },
@@ -411,16 +411,16 @@ class _CategoryCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
-          color: isSelected ? const Color(0xFF0B6E69) : Colors.white,
+          color: isSelected ?   Color(0xFF7C6FE0) : Colors.white,
           border: Border.all(
             color: isSelected
-                ? const Color(0xFF0B6E69)
+                ? const Color(0xFF7C6FE0)
                 : const Color(0xFFE3DDD2),
           ),
           boxShadow: isSelected
               ? const <BoxShadow>[
                   BoxShadow(
-                    color: Color(0x190B6E69),
+                    color: Color(0x197C6FE0), 
                     blurRadius: 20,
                     offset: Offset(0, 12),
                   ),
@@ -441,7 +441,7 @@ class _CategoryCard extends StatelessWidget {
               ),
               child: Icon(
                 category.icon,
-                color: isSelected ? Colors.white : const Color(0xFF0B6E69),
+                color: isSelected ? Colors.white : const Color(0xFF7C6FE0),
               ),
             ),
             const Spacer(),

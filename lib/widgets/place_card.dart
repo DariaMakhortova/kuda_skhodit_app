@@ -17,7 +17,7 @@ class PlaceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final openColor = place.isOpen ? const Color(0xFF0B6E69) : Colors.redAccent;
+    final openColor = place.isOpen ? const Color.fromARGB(255, 18, 11, 110) : Colors.redAccent;
 
     return Container(
       padding: const EdgeInsets.all(18),
@@ -61,7 +61,7 @@ class PlaceCard extends StatelessWidget {
                         Text(
                           '${place.rating.toStringAsFixed(1)} · ${place.category.label}',
                           style: theme.textTheme.bodyMedium?.copyWith(
-                            color: const Color(0xFF627074),
+                            color: const Color.fromARGB(255, 98, 102, 116),
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -81,7 +81,7 @@ class PlaceCard extends StatelessWidget {
                       : Icons.bookmark_border_rounded,
                   color: isSaved
                       ? const Color(0xFFE07A2F)
-                      : const Color(0xFF758387),
+                      : const Color.fromARGB(255, 98, 102, 116),
                 ),
               ),
             ],
@@ -127,7 +127,7 @@ class PlaceCard extends StatelessWidget {
           Text(
             place.description,
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: const Color(0xFF4E5C60),
+              color: const Color.fromARGB(255, 98, 102, 116),
               height: 1.45,
             ),
           ),
@@ -160,7 +160,7 @@ class _MetaChip extends StatelessWidget {
   const _MetaChip({
     required this.icon,
     required this.label,
-    this.foregroundColor = const Color(0xFF556469),
+    this.foregroundColor = const Color.fromARGB(255, 85, 87, 105),
   });
 
   final IconData icon;

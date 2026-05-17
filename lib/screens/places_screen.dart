@@ -51,7 +51,7 @@ class PlacesScreen extends StatelessWidget {
                         Icon(
                           places.isEmpty ? Icons.search_off : Icons.search,
                           size: 20,
-                          color: const Color(0xFF647276),
+                          color: const Color(0xFF7C6FE0),
                         ),
                         const SizedBox(width: 8),
                         Text(
@@ -96,13 +96,13 @@ class PlacesScreen extends StatelessWidget {
                             const Icon(
                               Icons.clear,
                               size: 16,
-                              color: Color(0xFF647276),
+                              color: Color(0xFF7C6FE0),
                             ),
                             const SizedBox(width: 4),
                             Text(
                               'Сбросить фильтры',
                               style: theme.textTheme.bodySmall?.copyWith(
-                                color: const Color(0xFF647276),
+                                color: const Color(0xFF7C6FE0),
                               ),
                             ),
                           ],

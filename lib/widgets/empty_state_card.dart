@@ -42,7 +42,7 @@ class EmptyStateCard extends StatelessWidget {
             child: Icon(
               icon,
               size: 36,
-              color: const Color(0xFF0B6E69),
+              color: const Color.fromARGB(255, 31, 11, 110),
             ),
           ),
           const SizedBox(height: 16),
@@ -58,7 +58,7 @@ class EmptyStateCard extends StatelessWidget {
             description,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: const Color(0xFF67767A),
+              color: const Color.fromARGB(255, 103, 105, 122),
               height: 1.45,
             ),
           ),
