@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../state/app_controller.dart';
 import 'filters_screen.dart';
 import 'home_screen.dart';
@@ -7,18 +6,13 @@ import 'places_screen.dart';
 import 'saved_screen.dart';
 
 class AppShell extends StatelessWidget {
-  const AppShell({
-    super.key,
-    required this.controller,
-  });
-
+  const AppShell({super.key, required this.controller});
   final AppController controller;
 
   Future<void> _openFilters(BuildContext context) async {
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
-        builder: (_) => FiltersScreen(controller: controller),
-      ),
+          builder: (_) => FiltersScreen(controller: controller)),
     );
   }
 
@@ -30,9 +24,8 @@ class AppShell extends StatelessWidget {
         final titles = <String>[
           'Куда сходить?',
           'Список мест',
-          'Сохраненные места',
+          'Сохраненные места'
         ];
-
         final screens = <Widget>[
           HomeScreen(controller: controller),
           PlacesScreen(controller: controller),
@@ -51,13 +44,6 @@ class AppShell extends StatelessWidget {
                         onPressed: () => _openFilters(context),
                         icon: const Icon(Icons.tune_rounded),
                       ),
-                    IconButton(
-                      tooltip: 'Выйти',
-                      onPressed: () {
-                        controller.logout();
-                      },
-                      icon: const Icon(Icons.logout_rounded),
-                    ),
                   ],
                 ),
           body: IndexedStack(
@@ -66,26 +52,21 @@ class AppShell extends StatelessWidget {
           ),
           bottomNavigationBar: NavigationBar(
             selectedIndex: controller.selectedTabIndex,
-            onDestinationSelected: (index) {
-              controller.setSelectedTab(index);
-            },
-            destinations: <NavigationDestination>[
-              const NavigationDestination(
+            onDestinationSelected: (index) => controller.setSelectedTab(index),
+            destinations: const <NavigationDestination>[
+              NavigationDestination(
                 icon: Icon(Icons.home_outlined),
                 selectedIcon: Icon(Icons.home_rounded),
                 label: 'Главная',
               ),
-              const NavigationDestination(
+              NavigationDestination(
                 icon: Icon(Icons.explore_outlined),
                 selectedIcon: Icon(Icons.explore_rounded),
                 label: 'Места',
               ),
               NavigationDestination(
-                icon: _SavedIcon(count: controller.savedPlaces.length),
-                selectedIcon: _SavedIcon(
-                  count: controller.savedPlaces.length,
-                  selected: true,
-                ),
+                icon: _SavedIcon(),
+                selectedIcon: _SavedIcon(selected: true),
                 label: 'Сохраненные',
               ),
             ],
@@ -97,43 +78,12 @@ class AppShell extends StatelessWidget {
 }
 
 class _SavedIcon extends StatelessWidget {
-  const _SavedIcon({
-    required this.count,
-    this.selected = false,
-  });
-
-  final int count;
+  const _SavedIcon({this.selected = false});
   final bool selected;
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: <Widget>[
-        Icon(
-          selected ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
-        ),
-        if (count > 0)
-          Positioned(
-            top: -5,
-            right: -8,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.secondary,
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Text(
-                '$count',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ),
-      ],
-    );
+    return Icon(
+        selected ? Icons.bookmark_rounded : Icons.bookmark_border_rounded);
   }
 }
